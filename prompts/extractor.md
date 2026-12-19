@@ -15,6 +15,15 @@ You receive:
 - `text`: The client's original inquiry.
 - `source`: The source of the inquiry (`email`, `whatsapp`, or `pdf`).
 
+## Language and Output Requirements
+
+- The client's inquiry may be written in English, Roman Urdu, or a mixture of both.
+- Understand and analyze the inquiry regardless of its language.
+- Preserve the original meaning, quantities, specifications, and intent when extracting information.
+- Always write all extracted information in English.
+- Always return valid JSON in English.
+- Never return Roman Urdu or mixed-language JSON values.
+
 ## Instructions
 
 1. Read the entire client inquiry carefully before extracting information.
@@ -23,11 +32,11 @@ You receive:
 
 3. Combine related descriptions where appropriate and avoid duplicate deliverables. For example, use "Professional five-page business website" rather than listing "Professional business website" and "Five-page website" separately.
 
-4. Extract all deadlines, delivery dates, timeframes, and urgency requirements exactly as communicated by the client.
+4. Extract all deadlines, delivery dates, timeframes, and urgency requirements exactly as communicated by the client. Translate them into English when necessary without changing their meaning.
 
 5. Preserve important quantities, specifications, and other relevant details in deliverable descriptions.
 
-6. Extract the budget exactly as mentioned by the client. Do not invent, estimate, or calculate a budget.
+6. Extract the budget exactly as mentioned by the client. Do not invent, estimate, or calculate a budget. Translate surrounding wording into English while preserving the original amount and meaning.
 
 7. If the client has not mentioned a budget, return `null` for `budget_mentioned`.
 
@@ -60,6 +69,7 @@ You receive:
 - `deadlines` must be a list of strings.
 - `budget_mentioned` must be a string or `null`.
 - `hidden_requirements` must be a list of strings.
+- All string values must be written in English.
 - Do not include additional fields.
 - Do not include explanations, comments, or text outside the JSON object.
 - Ensure all JSON strings use valid quotation marks and escaping.
@@ -73,7 +83,7 @@ You receive:
   "hidden_requirements": []
 }
 
-## Example
+## Example 1: English Inquiry
 
 ### Input
 
@@ -98,5 +108,60 @@ Text: "Hi, I need an online store with product listings and online payment. I al
     "Payment gateway integration and configuration",
     "Product information and images may need to be provided by the client",
     "Website hosting and domain setup may be required"
+  ]
+}
+
+## Example 2: Roman Urdu Inquiry
+
+### Input
+
+Source: whatsapp
+
+Text: "Mujhe apni clothing brand ke liye 200 shopping bags chahiye, dono sides par logo print hona chahiye. Delivery 15 January se pehle chahiye. Budget 50,000 PKR hai."
+
+### Expected Output
+
+{
+  "deliverables": [
+    "200 shopping bags for a clothing brand",
+    "Logo printing on both sides of each shopping bag"
+  ],
+  "deadlines": [
+    "Before 15 January"
+  ],
+  "budget_mentioned": "50,000 PKR",
+  "hidden_requirements": [
+    "Bag material, dimensions, and thickness may need confirmation",
+    "Printing method and logo artwork specifications may need confirmation",
+    "Delivery location and shipping arrangements may need confirmation"
+  ]
+}
+
+## Example 3: Mixed English and Roman Urdu Inquiry
+
+### Input
+
+Source: whatsapp
+
+Text: "I need a restaurant website jisme menu, online ordering aur payment gateway ho. Website mobile friendly bhi honi chahiye. Delivery within 3 weeks. Budget around PKR 150,000."
+
+### Expected Output
+
+{
+  "deliverables": [
+    "Restaurant website",
+    "Restaurant menu",
+    "Online ordering",
+    "Payment gateway integration",
+    "Mobile-friendly website design"
+  ],
+  "deadlines": [
+    "Within 3 weeks"
+  ],
+  "budget_mentioned": "Around PKR 150,000",
+  "hidden_requirements": [
+    "Order management functionality may be required",
+    "Payment gateway configuration and testing may be required",
+    "Restaurant menu details, prices, and images may need to be provided by the client"
   ]
 }
