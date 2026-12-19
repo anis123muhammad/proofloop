@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+streamlit
+requests
+pymupdf
+pytest
+python-multipart
+anthropic
