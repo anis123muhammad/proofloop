@@ -1,0 +1,37 @@
+{
+  "run_id": "run_20261219_001",
+  "extractor": {
+    "deliverables": ["Business website", "Online ordering system", "Logo design"],
+    "deadlines": ["Website live within 4 weeks"],
+    "budget_mentioned": "Around PKR 150,000",
+    "hidden_requirements": ["Mobile-friendly ordering pages", "A way for staff to view and manage incoming orders", "Domain and hosting setup"]
+  },
+  "auditor": {
+    "scope_creep_risks": ["'Online ordering' may expand to delivery tracking or a mobile app", "Unlimited logo revisions may be expected"],
+    "missing_terms": ["Payment schedule", "Revision limit", "Who provides menu content and photos", "Post-launch support period"],
+    "pricing_traps": ["Payment gateway and hosting fees are not covered by the stated budget"],
+    "scam_flags": [],
+    "risk_level": "medium"
+  },
+  "draft": {
+    "line_items": [
+      {"description": "Responsive business website (up to 5 pages)", "quantity": 1, "unit_price": 70000, "total": 70000},
+      {"description": "Online ordering system with order management panel", "quantity": 1, "unit_price": 60000, "total": 60000},
+      {"description": "Logo design (3 concepts, 2 revision rounds)", "quantity": 1, "unit_price": 20000, "total": 20000}
+    ],
+    "currency": "PKR",
+    "subtotal": 150000,
+    "total": 150000,
+    "terms": [
+      "50% advance, 50% on delivery",
+      "Delivery within 4 weeks of receiving the advance and all content",
+      "2 revision rounds included; further changes are quoted separately",
+      "Domain, hosting and payment gateway fees are paid by the client",
+      "14 days of free bug fixes after launch",
+      "Quote valid for 15 days"
+    ],
+    "reply_email": "Subject: Quote for your website, online ordering and logo\n\nHello,\n\nThank you for your inquiry. Here is our quote:\n\n- Responsive business website (up to 5 pages): PKR 70,000\n- Online ordering system with order management panel: PKR 60,000\n- Logo design (3 concepts, 2 revision rounds): PKR 20,000\n\nTotal: PKR 150,000\n\nTerms: 50% advance and 50% on delivery. Delivery is within 4 weeks of receiving the advance and all content. 2 revision rounds are included; further changes are quoted separately. Domain, hosting and payment gateway fees are paid by you. We include 14 days of free bug fixes after launch. This quote is valid for 15 days.\n\nPlease confirm the scope and share your menu, photos and business details.\n\nBest regards"
+  },
+  "critic": {"passed": true, "issues_found": [], "rounds": 1},
+  "status": "pending_approval"
+}
