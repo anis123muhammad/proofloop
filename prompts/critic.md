@@ -91,6 +91,9 @@ Some inputs may be unavailable. Do not invent missing information.
 14. Never independently calculate or recalculate prices or totals.
 15. Never invent corrected prices or replace calculator-provided amounts.
 16. Do not approve unsupported or fabricated unit prices.
+17. Compare the draft currency with the inquiry, extractor, and auditor context. Flag a currency that conflicts with an explicitly stated currency or clear local/export context.
+18. Re-check every Auditor `scam_flags` entry and `missing_terms` entry against the draft. If a serious scam flag or required commercial term is ignored, the draft must fail.
+19. A high-risk inquiry with sensitive payment, bank-detail, overpayment, refund, or upfront-fee concerns must fail unless the draft clearly refuses to facilitate the transaction.
 
 ### 3. Check quotation terms
 

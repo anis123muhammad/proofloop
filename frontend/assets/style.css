@@ -67,6 +67,14 @@ div.stButton > button:not([kind="primary"]):hover { color: var(--pl-primary) !im
 .eyebrow { color: #c7d2fe !important; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 9px; }
 .workflow { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; color: #e0e7ff; font-size: 12px; font-weight: 650; }
 .workflow span { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 6px 10px; }
+.agent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0 24px; }
+.agent-card { background: var(--pl-surface); border: 1px solid var(--pl-border); border-radius: 12px; padding: 15px; box-shadow: var(--pl-shadow); }
+.agent-card.active { border-color: var(--pl-primary); box-shadow: 0 0 0 3px rgba(79,70,229,.1); }
+.agent-number { color: var(--pl-primary); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.agent-name { color: var(--pl-text); font-size: 15px; font-weight: 750; margin: 6px 0 4px; }
+.agent-description { color: var(--pl-text-muted); font-size: 12px; line-height: 1.45; }
+.agent-status { color: #047857; font-size: 11px; font-weight: 750; margin-top: 10px; }
+.input-card { background: var(--pl-surface); border: 1px solid var(--pl-border); border-radius: 12px; padding: 18px; box-shadow: var(--pl-shadow); }
 .section-heading { display: flex; align-items: center; gap: 10px; margin: 24px 0 12px; }
 .section-heading h2 { font-size: 21px; margin: 0; color: var(--pl-text); }
 .section-subtitle { color: var(--pl-text-muted); font-size: 13px; margin: -5px 0 14px; }
@@ -79,4 +87,4 @@ div.stButton > button:not([kind="primary"]):hover { color: var(--pl-primary) !im
 .empty b { color: var(--pl-text); }
 .empty-icon { font-size: 28px; margin-bottom: 7px; color: var(--pl-primary); }
 .email-box { background: var(--pl-surface); border: 1px solid var(--pl-border); border-radius: 12px; padding: 4px; }
-@media (max-width: 760px) { .hero { padding: 22px; } .hero h1 { font-size: 25px; } .workflow { gap: 5px; } }
+@media (max-width: 760px) { .hero { padding: 22px; } .hero h1 { font-size: 25px; } .workflow { gap: 5px; } .agent-grid { grid-template-columns: 1fr 1fr; } }

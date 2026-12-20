@@ -157,19 +157,14 @@ def run_request(text, source):
 def main():
     st.set_page_config(page_title="ProofLoop", page_icon="P", layout="wide", initial_sidebar_state="expanded")
     inject_styles()
-    with st.sidebar:
-        st.markdown('<div class="brand"><span class="brand-mark">P</span><span class="brand-name">ProofLoop</span></div>', unsafe_allow_html=True)
-        st.markdown('<div class="side-label">Workspace</div>', unsafe_allow_html=True)
-        st.button("+  New Analysis", width="stretch")
-        st.button("History", width="stretch")
-        st.button("Settings", width="stretch")
-        st.markdown("<br><br><div style='color:#8fa8d7;font-size:12px'>AI quote safety workspace<br>API connected when configured</div>", unsafe_allow_html=True)
-    st.markdown('<div class="hero"><div class="eyebrow">AI-powered quote safety</div><h1>Turn messy inquiries into safe quotes.</h1><p>From messy client inquiries to safe, professional quotes.</p><div class="workflow"><span>Inquiry</span><b>-&gt;</b><span>Extractor</span><b>-&gt;</b><span>Auditor</span><b>-&gt;</b><span>Drafter</span><b>-&gt;</b><span>Critic</span><b>-&gt;</b><span>Reply</span></div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero"><div class="eyebrow">ProofLoop | AI quote and export agent</div><h1>Turn messy inquiries into ready-to-send quotes.</h1><p>Extract requirements, identify risks, price the work, and prepare a professional client reply.</p></div>', unsafe_allow_html=True)
+    st.markdown('<div class="agent-grid"><div class="agent-card active"><div class="agent-number">01 · Extractor</div><div class="agent-name">Understand the request</div><div class="agent-description">Finds deliverables, deadlines, budget, and hidden requirements.</div><div class="agent-status">● Ready</div></div><div class="agent-card"><div class="agent-number">02 · Auditor</div><div class="agent-name">Check risk and scope</div><div class="agent-description">Finds missing terms, pricing traps, and scam indicators.</div><div class="agent-status">● Ready</div></div><div class="agent-card"><div class="agent-number">03 · Drafter</div><div class="agent-name">Build the quotation</div><div class="agent-description">Creates line items, totals, terms, and a client-ready reply.</div><div class="agent-status">● Ready</div></div><div class="agent-card"><div class="agent-number">04 · Critic</div><div class="agent-name">Review before sending</div><div class="agent-description">Checks completeness, consistency, and approval readiness.</div><div class="agent-status">● Ready</div></div></div>', unsafe_allow_html=True)
     st.markdown('<div class="section-heading"><span class="stage">START</span><h2>New analysis</h2></div>', unsafe_allow_html=True)
-    source = st.selectbox("Inquiry source", ["email", "whatsapp", "social_media"], format_func=lambda x: "Social Media" if x == "social_media" else x.title())
-    text = st.text_area("Client inquiry", height=150, placeholder="Paste an email or WhatsApp message here...")
-    pdf = st.file_uploader("Or upload a PDF", type=["pdf"], help="PDF inquiries are sent to the backend for extraction.")
-    if st.button("Run analysis", type="primary", width="stretch"):
+    with st.container(border=True):
+        source = st.selectbox("Inquiry source", ["email", "whatsapp", "social_media"], format_func=lambda x: "Social Media" if x == "social_media" else x.title())
+        text = st.text_area("Client inquiry", height=150, placeholder="Example: We need 500 uniforms delivered to Karachi port before August. Please quote your best price...")
+        pdf = st.file_uploader("Upload a PDF inquiry (optional)", type=["pdf"], help="PDF inquiries are sent to the backend for extraction.")
+    if st.button("Generate Quote", type="primary", width="stretch"):
         if pdf is not None and not text.strip():
             if USE_MOCK: st.session_state.result = load_mock_result()
             else:
