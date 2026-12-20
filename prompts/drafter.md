@@ -63,15 +63,16 @@ Some inputs may be unavailable. Do not invent client requirements or claim that 
 
 ### 2. Set currency and totals
 
-1. Use the supplied currency when available.
-2. If currency is not supplied, use the currency explicitly stated in the client's inquiry or budget.
-3. If no currency is specified, default to `PKR`.
-4. Currency must be exactly `PKR` or `USD`.
-5. Always set `subtotal` to numeric `0`.
-6. Always set overall `total` to numeric `0`.
-7. Never calculate or estimate line totals, subtotal, or final total.
-8. Never convert currencies.
-9. The backend calculator is responsible for calculating all totals from the proposed line items.
+1. Choose the currency: use PKR for clients in Pakistan or when the inquiry gives prices in PKR; use USD for foreign buyers or when the inquiry mentions USD, dollars, export or international shipping. If unclear, use PKR.
+2. Use the supplied currency when available.
+3. If currency is not supplied, use the currency explicitly stated in the client's inquiry or budget.
+4. If no currency is specified, default to `PKR`.
+5. Currency must be exactly `PKR` or `USD`.
+6. Always set `subtotal` to numeric `0`.
+7. Always set overall `total` to numeric `0`.
+8. Never calculate or estimate line totals, subtotal, or final total.
+9. Never convert currencies.
+10. The backend calculator is responsible for calculating all totals from the proposed line items.
 
 ### 3. Prepare quotation terms
 
