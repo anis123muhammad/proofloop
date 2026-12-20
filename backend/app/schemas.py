@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 class RunRequest(BaseModel):
     text: str
-    source: Literal["email", "whatsapp", "pdf"]
+    source: Literal["email", "whatsapp", "social_media", "pdf"]
 
 
 class ExtractorOutput(BaseModel):
